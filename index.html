@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Wallet Companion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">W</div>
+            <span>Wallet<span class="brand-light">AI</span></span>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="#" class="nav-link active">▦ Dashboard</a>
+            <a href="#transactions" class="nav-link">↗ Transactions</a>
+            <a href="#insights" class="nav-link">✧ AI Insights</a>
+            <a href="#offers" class="nav-link">★ Wallet Offers</a>
+            <a href="#spending" class="nav-link">◷ Spending</a>
+            <a href="#addTransaction" class="nav-link">+ Add Transaction</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">U</div>
+            <div>
+                <strong>Demo User</strong>
+                <small>Paytm Wallet Demo</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your smart wallet &amp; spending overview.</p>
+            </div>
+
+            <div class="top-right">
+                <span class="status" id="backendStatus">● Demo Mode</span>
+                <button type="button" id="resetDemoBtn" class="secondary-btn">Reset Demo</button>
+                <div class="profile">U</div>
+            </div>
+        </header>
+
+        <section class="balance-card">
+            <div class="balance-info">
+                <p>Available Wallet Balance</p>
+                <h2 id="walletBalance">₹8,450</h2>
+                <span class="balance-note" id="reserveStatus">
+                    Suggested weekly reserve ready
+                </span>
+            </div>
+
+            <div class="wallet-symbol">₹</div>
+
+            <div class="balance-footer">
+                <span>AI Wallet Companion</span>
+                <span>SMART EVERYDAY SPENDING</span>
+            </div>
+        </section>
+
+        <section class="panel add-transaction-panel" id="addTransaction">
+            <div class="panel-heading">
+                <div>
+                    <h3>Add New Transaction</h3>
+                    <p>Track your wallet income and expenses</p>
+                </div>
+            </div>
+
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label for="transactionName">Transaction Name</label>
+                    <input
+                        type="text"
+                        id="transactionName"
+                        placeholder="e.g. Metro commute"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionType">Transaction Type</label>
+                    <select id="transactionType">
+                        <option value="expense">Expense</option>
+                        <option value="income">Income</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionCategory">Category</label>
+                    <select id="transactionCategory">
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Recharge">Recharge</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionAmount">Amount (₹)</label>
+                    <input
+                        type="number"
+                        id="transactionAmount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="ai-button">
+                    + Add Transaction
+                </button>
+            </form>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-icon purple">↗</span>
+                <p>Weekly Spending</p>
+                <h2 id="weeklyTotal">₹1,400</h2>
+                <small>Last 7 days</small>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon green">✓</span>
+                <p>Predicted Spending</p>
+                <h2 id="predictedTotal">₹1,545</h2>
+                <small>Next 7 days · AI estimate</small>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon orange">✧</span>
+                <p>AI Wallet Suggestion</p>
+                <h2 id="walletSuggestion">₹1,695</h2>
+                <small>Suggested weekly reserve</small>
+            </div>
+        </section>
+
+        <section class="content-grid" id="spending">
+            <div class="panel spending-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Spending Overview</h3>
+                        <p>Your weekly expenses by category</p>
+                    </div>
+                    <span class="period">7 Days</span>
+                </div>
+
+                <div style="max-width: 220px; margin: 0 auto 18px;">
+                    <canvas id="spendingChart"></canvas>
+                </div>
+
+                <div id="spendingList"></div>
+            </div>
+
+            <div class="panel ai-panel" id="insights">
+                <div class="ai-heading">
+                    <span class="ai-icon">✧</span>
+                    <div>
+                        <h3>AI Smart Insights</h3>
+                        <p>Your personal money assistant</p>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <span>✧ AI RECOMMENDATION</span>
+                    <h4>Plan your wallet balance smartly!</h4>
+                    <p>
+                        Click below to analyze your spending habits, next 7-day
+                        expense prediction, and recommended wallet balance.
+                    </p>
+                </div>
+
+                <button type="button" id="insightButton" class="ai-button">
+                    Generate AI Insight →
+                </button>
+
+                <p class="demo-note">
+                    Illustrative hackathon prototype using sample or user-entered data.
+                </p>
+            </div>
+        </section>
+
+        <section class="panel offers-panel" id="offers">
+            <div class="panel-heading">
+                <div>
+                    <h3>Personalized Wallet Offers</h3>
+                    <p>Relevant wallet perks matched to your top spending category</p>
+                </div>
+                <span class="period" id="offerTag">Focus: Food</span>
+            </div>
+
+            <div class="offers-grid" id="offersList"></div>
+        </section>
+
+        <section class="panel transactions-panel" id="transactions">
+            <div class="panel-heading">
+                <div>
+                    <h3>Recent Transactions</h3>
+                    <p>Your latest wallet activity</p>
+                </div>
+                <span class="period">Demo Data</span>
+            </div>
+
+            <div class="transaction-list" id="transactionList"></div>
+        </section>
+
+        <footer>
+            AI Wallet Companion · Prototype v1.0 · Illustrative Demo Data
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+
+</html>
